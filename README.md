@@ -1,4 +1,4 @@
-# React MVVM Starter
+# Youbloom Test
 
 Vite + React (JavaScript) + Tailwind CSS v4 + Zustand, organised as **MVVM**.
 
