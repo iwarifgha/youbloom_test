@@ -51,9 +51,15 @@ beforeEach(() => {
 
 function renderPostPage() {
   return render(
-    <MemoryRouter>
-      <PostsPage />
-    </MemoryRouter>
+    <MemoryRouter initialEntries={['/posts']}>
+    <Routes>
+      <Route path="/posts" element={<PostsPage />} />
+      <Route
+        path="/posts/:id"
+        element={<h1>Post detail</h1>}
+      />
+    </Routes>
+  </MemoryRouter>
   )
 }
 
@@ -103,17 +109,7 @@ describe('PostsPage', () => {
     vm.posts = mockPosts
     const user = userEvent.setup()
 
-    render(
-      <MemoryRouter initialEntries={['/posts']}>
-        <Routes>
-          <Route path="/posts" element={<PostsPage />} />
-          <Route
-            path="/posts/:id"
-            element={<h1>Post detail</h1>}
-          />
-        </Routes>
-      </MemoryRouter>
-    )
+     renderPostPage()
 
     await user.click(screen.getByRole('link', { name: 'Learning React Testing' }))
 
