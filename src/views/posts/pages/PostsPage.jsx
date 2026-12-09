@@ -35,7 +35,7 @@ export default function PostsPage() {
           disabled={vm.loading}
         />
 
-        <div className="mt-4">
+        <div role="status" className="mt-4">
           {vm.loading && (
             <p className="py-8 text-center text-sm text-slate-500">Loading posts…</p>
           )}
